@@ -24,6 +24,30 @@
           "value": "所有三自由正整数子集的下渐近密度的上确界严格小于一。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty listing and listings with fewer than three entries meet the avoidance condition. Every finite set has lower density zero. Cutoff zero has no effect at infinity.",
+        "correspondence": {
+          "conclusion": "The real supremum of this family is strictly less than one. Equivalently, one real number strictly below one bounds every eligible lower density from above.",
+          "correspondence": "Finite and natural index domains encode the two listing types. The lower limit along natural cutoffs and the real supremum encode the successive density operations.",
+          "definitions": "Three-free means that some once-only listing of the whole set avoids every ordered three-term arithmetic progression. Lower density uses the real lower limit of positive prefix ratios.",
+          "hypotheses": "The density family takes every subset of positive integers admitting such a listing. There is no additional density or order hypothesis.",
+          "reviewer": "site-review-kZauGpqJ5JIp4iDeDyE1Q6xO2uP3RFERygMRzJ-vwR4",
+          "scope": "The target fixes the strict bound identified by LeSaulnier and Vijay in their last sentence. The neighboring quarter-density conjecture and two-part partition question have distinct targets.",
+          "source_statement": "The last sentence before the references on printed page four explicitly leaves the strict upper bound for beta three unproved. The relevant definitions are on page three before Theorem Three."
+        },
+        "dependencies": "Mathlib supplies sets, injectivity, finite indices, the real lower limit at infinity and the real supremum. The source definitions fix the mathematical meaning of the target.",
+        "domains": "Underlying elements are positive integers, listing indices are finite or natural numbers, and cutoffs are natural numbers tending to infinity. Ratios and bounds are real.",
+        "evidence": {
+          "audit_sha256": "2051a732d9cda439c033af8e5f912ce08587fa12924c5ad20197a4c98327ade9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8382391c6a7d02c364b48812570daed8b239a6cc364cb4f8b8ec7cc3ecea4e8d"
+        },
+        "nonvacuity": "The density family contains zero via the empty set. Every eligible positive-cutoff ratio lies between zero and one, and the paper gives a positive lower bound in Theorem Three.",
+        "preparer": "site-publication-ab9886015df61a25e00597d62fe5a69c6aa960c8",
+        "reviewer": "site-review-kZauGpqJ5JIp4iDeDyE1Q6xO2uP3RFERygMRzJ-vwR4",
+        "source_sha256": "bd12ef4143174ebe6c3aac2c5c22f43a124f29da89d96645fe0824f21db8c0ee",
+        "target_digest": "a16eb7c80cb8e8d54a874166deb1137e9f79c692224c872b0b3587a3d9f52b5f"
+      },
       "source": {
         "authors": [
           "Timothy D. LeSaulnier",
@@ -35,7 +59,7 @@
         "revision": "ab9886015df61a25e00597d62fe5a69c6aa960c8",
         "sha256": "bd12ef4143174ebe6c3aac2c5c22f43a124f29da89d96645fe0824f21db8c0ee"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a16eb7c80cb8e8d54a874166deb1137e9f79c692224c872b0b3587a3d9f52b5f"
     }
   }
