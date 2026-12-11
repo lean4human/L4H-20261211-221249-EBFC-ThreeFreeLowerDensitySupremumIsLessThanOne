@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A set $S\\subseteq\\mathbb{Z}_{>0}$ is three-free if it has a finite or infinite listing $\\pi$ that contains each element of $S$ exactly once and satisfies $\\pi(i)+\\pi(k)\\ne 2\\pi(j)$ for all indices $i<j<k$. This excludes three-term arithmetic progressions in both numerical directions as subsequences.",
+      "id": "three-free-listing",
+      "lean_fragment": "  let threeFree : Set ℕ → Prop := fun S =>\n    (∃ (length : ℕ) (π : Fin length → ℕ),\n      Function.Injective π ∧ Set.range π = S ∧\n        ∀ i j k : Fin length, i < j → j < k → π i + π k ≠ 2 * π j) ∨\n    (∃ π : ℕ → ℕ,\n      Function.Injective π ∧ Set.range π = S ∧\n        ∀ i j k : ℕ, i < j → j < k → π i + π k ≠ 2 * π j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lower asymptotic density of $S$ is\n$$\n\\underline{d}(S)=\\liminf_{n\\to\\infty}\\frac{\\lvert S\\cap\\{1,\\ldots,n\\}\\rvert}{n}.\n$$",
+      "id": "lower-asymptotic-density",
+      "lean_fragment": "  let lowerDensity : Set ℕ → ℝ := fun S =>\n    Filter.liminf (fun n : ℕ => ((S ∩ Set.Icc 1 n).ncard : ℝ) / (n : ℝ)) Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let\n$$\n\\beta(3)=\\sup\\bigl\\{\\underline{d}(S)\\mid S\\subseteq\\mathbb{Z}_{>0},\\ S\\text{ is three-free}\\bigr\\}.\n$$\nIs $\\beta(3)<1$?",
+      "id": "strict-supremum-bound",
+      "lean_fragment": "  sSup {d : ℝ | ∃ S : Set ℕ, 0 ∉ S ∧ threeFree S ∧ d = lowerDensity S} < 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, is there a real number $c<1$ such that $\\underline{d}(S)\\le c$ for every three-free set $S\\subseteq\\mathbb{Z}_{>0}$?",
+      "id": "equivalent-uniform-bound",
+      "lean_fragment": "  sSup {d : ℝ | ∃ S : Set ℕ, 0 ∉ S ∧ threeFree S ∧ d = lowerDensity S} < 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ab9886015df61a25e00597d62fe5a69c6aa960c8",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement encodes the original strict bound using the real supremum of lower asymptotic densities and listings for both finite and infinite sets.",
+      "credit": "Timothy D. LeSaulnier and Sujith Vijay identify the strict bound as unproved in their April 2010 preprint. They cite Davis, Entringer, Graham and Simmons for earlier work on density bounds and follow Sharma for the terminology.",
+      "motivation": "A strict gap from full lower density would give one common upper bound for every positive integer set that can be listed without three-term arithmetic progression subsequences.",
+      "statement": "Let\n$$\n\\beta(3)=\\sup\\bigl\\{\\underline{d}(S)\\mid S\\subseteq\\mathbb{Z}_{>0},\\ S\\text{ is three-free}\\bigr\\}.\n$$\nIs $\\beta(3)<1$? Equivalently, is there a real number $c<1$ such that $\\underline{d}(S)\\le c$ for every three-free set $S\\subseteq\\mathbb{Z}_{>0}$?",
+      "title": "Is the supremum of lower densities of three-free sets less than one?"
+    },
+    "zh": {
+      "contribution": "形式化以实数上确界陈述原文的严格上界问题，并覆盖有限和无限集合的无三项等差子序列排列。",
+      "credit": "Timothy D. LeSaulnier 和 Sujith Vijay 在二零一零年四月预印本的最后一段明确指出该严格上界尚未证明。文中将早期密度界工作归于 Davis、Entringer、Graham 和 Simmons，并沿用 Sharma 的术语。",
+      "motivation": "这道题询问所有能排成不含三项等差子序列的正整数子集，其下渐近密度是否受到同一个严格小于一的实数约束。",
+      "statement": "设\n$$\n\\beta(3)=\\sup\\bigl\\{\\underline{d}(S)\\mid S\\subseteq\\mathbb{Z}_{>0},\\ S\\text{ 是三自由集}\\bigr\\}.\n$$\n是否有 $\\beta(3)<1$？等价地，是否存在实数 $c<1$，使得每个三自由集 $S\\subseteq\\mathbb{Z}_{>0}$ 都满足 $\\underline{d}(S)\\le c$？",
+      "title": "三自由集的下密度上确界是否严格小于一？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-221249-EBFC-ThreeFreeLowerDensitySupremumIsLessThanOne",
+  "review_scope": {
+    "boundary_cases": "The empty listing and listings with fewer than three entries meet the avoidance condition. Every finite set has lower density zero. Cutoff zero has no effect at infinity.",
+    "correspondence": {
+      "conclusion": "The real supremum of this family is strictly less than one. Equivalently, one real number strictly below one bounds every eligible lower density from above.",
+      "correspondence": "Finite and natural index domains encode the two listing types. The lower limit along natural cutoffs and the real supremum encode the successive density operations.",
+      "definitions": "Three-free means that some once-only listing of the whole set avoids every ordered three-term arithmetic progression. Lower density uses the real lower limit of positive prefix ratios.",
+      "hypotheses": "The density family takes every subset of positive integers admitting such a listing. There is no additional density or order hypothesis.",
+      "reviewer": "site-review-kZauGpqJ5JIp4iDeDyE1Q6xO2uP3RFERygMRzJ-vwR4",
+      "scope": "The target fixes the strict bound identified by LeSaulnier and Vijay in their last sentence. The neighboring quarter-density conjecture and two-part partition question have distinct targets.",
+      "source_statement": "The last sentence before the references on printed page four explicitly leaves the strict upper bound for beta three unproved. The relevant definitions are on page three before Theorem Three."
+    },
+    "dependencies": "Mathlib supplies sets, injectivity, finite indices, the real lower limit at infinity and the real supremum. The source definitions fix the mathematical meaning of the target.",
+    "domains": "Underlying elements are positive integers, listing indices are finite or natural numbers, and cutoffs are natural numbers tending to infinity. Ratios and bounds are real.",
+    "nonvacuity": "The density family contains zero via the empty set. Every eligible positive-cutoff ratio lies between zero and one, and the paper gives a positive lower bound in Theorem Three.",
+    "preparer": "site-publication-ab9886015df61a25e00597d62fe5a69c6aa960c8",
+    "reviewer": "site-review-kZauGpqJ5JIp4iDeDyE1Q6xO2uP3RFERygMRzJ-vwR4",
+    "source_sha256": "bd12ef4143174ebe6c3aac2c5c22f43a124f29da89d96645fe0824f21db8c0ee",
+    "target_digest": "a16eb7c80cb8e8d54a874166deb1137e9f79c692224c872b0b3587a3d9f52b5f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Timothy D. LeSaulnier",
+      "Sujith Vijay"
+    ],
+    "locator": "Last sentence of the final paragraph before the references on page four. The definitions are on page three immediately before Theorem Three.",
+    "path": "README.md",
+    "prior_credit": "Timothy D. LeSaulnier and Sujith Vijay explicitly identified this strict upper bound as unproved. They credit Davis, Entringer, Graham and Simmons with seeking density bounds and follow Sharma's terminology for progression avoidance.",
+    "revision": "ab9886015df61a25e00597d62fe5a69c6aa960c8",
+    "sha256": "bd12ef4143174ebe6c3aac2c5c22f43a124f29da89d96645fe0824f21db8c0ee"
+  },
+  "source_digest": "bd12ef4143174ebe6c3aac2c5c22f43a124f29da89d96645fe0824f21db8c0ee",
+  "sources": {
+    "README.md": {
+      "sha256": "bd12ef4143174ebe6c3aac2c5c22f43a124f29da89d96645fe0824f21db8c0ee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let threeFree : Set ℕ → Prop := fun S =>\n    (∃ (length : ℕ) (π : Fin length → ℕ),\n      Function.Injective π ∧ Set.range π = S ∧\n        ∀ i j k : Fin length, i < j → j < k → π i + π k ≠ 2 * π j) ∨\n    (∃ π : ℕ → ℕ,\n      Function.Injective π ∧ Set.range π = S ∧\n        ∀ i j k : ℕ, i < j → j < k → π i + π k ≠ 2 * π j)\n  let lowerDensity : Set ℕ → ℝ := fun S =>\n    Filter.liminf (fun n : ℕ => ((S ∩ Set.Icc 1 n).ncard : ℝ) / (n : ℝ)) Filter.atTop\n  sSup {d : ℝ | ∃ S : Set ℕ, 0 ∉ S ∧ threeFree S ∧ d = lowerDensity S} < 1\n",
+    "state": "preparing",
+    "target_digest": "a16eb7c80cb8e8d54a874166deb1137e9f79c692224c872b0b3587a3d9f52b5f"
+  },
+  "target_id": "proposition"
+}

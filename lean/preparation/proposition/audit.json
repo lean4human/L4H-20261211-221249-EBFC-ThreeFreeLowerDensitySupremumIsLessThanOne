@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Listings of length zero, one or two have no increasing triple and therefore satisfy the avoidance condition.",
+      "clause": "three-free-listing",
+      "conclusion": "The endpoint sum differs from twice the middle value, excluding progressions with common difference of either sign.",
+      "definitions": "A finite index type or the natural numbers index the listing. Injectivity and range equality make that listing a bijection onto the set.",
+      "dependencies": "The test uses natural-number addition and multiplication. With distinct values, midpoint equality is equivalent to equality of consecutive signed differences.",
+      "hypotheses": "Strict index inequalities allow gaps and imply distinct listed terms by injectivity. Excluding zero in the final comprehension imposes positivity.",
+      "nonvacuity": "The empty listing witnesses eligibility of the empty set. The infinite branch uses infinitely many distinct entries.",
+      "quantifiers": "For each candidate set, there exists a single listing satisfying the midpoint test for every strictly increasing triple of its positions.",
+      "scope_and_credit": "Page three adopts Sharma’s avoidance terminology. The example with decreasing entries on page two confirms that both directions count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both ends of the prefix are included. The term at cutoff zero is outside the eventual positive tail and has no effect.",
+      "clause": "lower-asymptotic-density",
+      "conclusion": "The resulting real number is the lower asymptotic density of the same set used in the supremum on page three.",
+      "definitions": "The numerator counts the intersection with the inclusive interval from one to the cutoff. Division occurs in the reals.",
+      "dependencies": "The closed natural interval and set cardinality encode the numerator, and the at-top filter expresses cutoffs tending to infinity.",
+      "hypotheses": "The prefix interval is finite even when the set is infinite, and the denominator is positive on the eventual tail.",
+      "nonvacuity": "Every positive-cutoff ratio lies between zero and one, which gives a lower limit in the same real interval.",
+      "quantifiers": "For each eligible set, the ratio is evaluated at natural cutoffs and the real limit inferior is taken as the cutoff tends to infinity.",
+      "scope_and_credit": "The page-three density is for the set under discussion. Using the same set in the numerator spells out the referent of the paper’s counting function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict comparison rules out supremum equal to one even when one is unattained. Finite sets contribute only zero.",
+      "clause": "strict-supremum-bound",
+      "conclusion": "The final comparison states that the supremum is strictly below one, following the affirmative direction on page four.",
+      "definitions": "The real supremum ranges over the image of lower density on eligible sets. On natural numbers, excluding zero expresses positivity.",
+      "dependencies": "The final comparison depends on the local definitions of the eligible listings and lower density and the real supremum from Mathlib.",
+      "hypotheses": "Membership in the density family requires positivity and a three-free listing. All qualifying sets are admitted.",
+      "nonvacuity": "The empty set provides density zero, and positive prefix ratios bound all densities above by one. The real supremum thus has its least-upper-bound meaning.",
+      "quantifiers": "A real value is included exactly when some eligible positive-integer subset has that lower density.",
+      "scope_and_credit": "LeSaulnier and Vijay identify this strict bound as unproved. Their Theorem Three gives a lower bound, and the adjacent quarter-density conjecture specifies a separate value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the common threshold is allowed. Supremum equal to one rules out every strictly smaller common threshold.",
+      "clause": "equivalent-uniform-bound",
+      "conclusion": "The strict supremum bound supplies a common threshold by taking the supremum itself. Any common threshold strictly below one conversely bounds the supremum strictly below one.",
+      "definitions": "An upper bound is at least as large as every eligible density. The real supremum is the least such upper bound.",
+      "dependencies": "The equivalence uses the real least-upper-bound property and the bounds for positive initial-segment density ratios.",
+      "hypotheses": "The density family is nonempty and bounded above, so the least-upper-bound property applies.",
+      "nonvacuity": "Zero belongs to the density family through the empty set, ensuring nonemptiness and making any common threshold nonnegative.",
+      "quantifiers": "A single real number strictly below one is chosen before the universal quantifier over eligible sets. Each density may equal that bound.",
+      "scope_and_credit": "The common upper bound is an equivalent explanatory formulation of the paper’s last sentence. The Lean target expresses it using the supremum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8382391c6a7d02c364b48812570daed8b239a6cc364cb4f8b8ec7cc3ecea4e8d",
+  "repository": "lean4human/L4H-20261211-221249-EBFC-ThreeFreeLowerDensitySupremumIsLessThanOne",
+  "reviewer_operation": "site-review-kZauGpqJ5JIp4iDeDyE1Q6xO2uP3RFERygMRzJ-vwR4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last sentence on page four asks for a strict bound on the supremum defined on page three. The clauses cover the once-only progression-avoiding listing for finite and infinite sets, the real lower limit of positive-prefix ratios, the supremum over exactly the eligible positive-integer sets, and the equivalent common bound strictly below one. Both numerical directions and all increasing index triples are covered.",
+  "source_digest": "bd12ef4143174ebe6c3aac2c5c22f43a124f29da89d96645fe0824f21db8c0ee",
+  "target_id": "proposition"
+}
