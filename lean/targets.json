@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-221249-EBFC-ThreeFreeLowerDensitySupremumIsLessThanOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let\n$$\n\\beta(3)=\\sup\\bigl\\{\\underline{d}(S)\\mid S\\subseteq\\mathbb{Z}_{>0},\\ S\\text{ is three-free}\\bigr\\}.\n$$\nIs $\\beta(3)<1$? Equivalently, is there a real number $c<1$ such that $\\underline{d}(S)\\le c$ for every three-free set $S\\subseteq\\mathbb{Z}_{>0}$?",
+          "title": "Is the supremum of lower densities of three-free sets less than one?",
+          "value": "The supremum of lower asymptotic densities of three-free subsets of the positive integers is strictly less than one."
+        },
+        "zh": {
+          "statement": "设\n$$\n\\beta(3)=\\sup\\bigl\\{\\underline{d}(S)\\mid S\\subseteq\\mathbb{Z}_{>0},\\ S\\text{ 是三自由集}\\bigr\\}.\n$$\n是否有 $\\beta(3)<1$？等价地，是否存在实数 $c<1$，使得每个三自由集 $S\\subseteq\\mathbb{Z}_{>0}$ 都满足 $\\underline{d}(S)\\le c$？",
+          "title": "三自由集的下密度上确界是否严格小于一？",
+          "value": "所有三自由正整数子集的下渐近密度的上确界严格小于一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Timothy D. LeSaulnier",
+          "Sujith Vijay"
+        ],
+        "locator": "Last sentence of the final paragraph before the references on page four. The definitions are on page three immediately before Theorem Three.",
+        "path": "README.md",
+        "prior_credit": "Timothy D. LeSaulnier and Sujith Vijay explicitly identified this strict upper bound as unproved. They credit Davis, Entringer, Graham and Simmons with seeking density bounds and follow Sharma's terminology for progression avoidance.",
+        "revision": "ab9886015df61a25e00597d62fe5a69c6aa960c8",
+        "sha256": "bd12ef4143174ebe6c3aac2c5c22f43a124f29da89d96645fe0824f21db8c0ee"
+      },
+      "state": "preparing",
+      "target_digest": "a16eb7c80cb8e8d54a874166deb1137e9f79c692224c872b0b3587a3d9f52b5f"
+    }
+  }
 }
